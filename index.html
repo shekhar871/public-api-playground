@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Public API Playground</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <div class="logo">
+          <i data-lucide="layout-dashboard"></i>
+          <span>API Explorer</span>
+        </div>
+        <nav>
+          <ul class="nav-menu">
+            <li class="nav-item active" data-tab="all">
+              <i data-lucide="grid"></i>
+              <span>Dashboard</span>
+            </li>
+            <li class="nav-item" data-tab="dogs">
+              <i data-lucide="dog"></i>
+              <span>Dog Finder</span>
+            </li>
+            <li class="nav-item" data-tab="jokes">
+              <i data-lucide="laugh"></i>
+              <span>Joke Generator</span>
+            </li>
+            <li class="nav-item" data-tab="users">
+              <i data-lucide="users"></i>
+              <span>Random User</span>
+            </li>
+            <li class="nav-item" data-tab="json">
+              <i data-lucide="database"></i>
+              <span>JSON Data</span>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header>
+          <div>
+            <div class="breadcrumb">Pages / Dashboard</div>
+            <h1>Public API Playground</h1>
+          </div>
+          <div class="user-meta" style="display: flex; align-items: center; gap: 12px;">
+            <button class="btn btn-outline" style="padding: 8px;"><i data-lucide="search"></i></button>
+            <button class="btn btn-outline" style="padding: 8px;"><i data-lucide="bell"></i></button>
+            <div style="width: 32px; height: 32px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center;">
+              <i data-lucide="user" style="width: 16px;"></i>
+            </div>
+          </div>
+        </header>
+
+        <div class="hero-section">
+          <div class="hero-text">
+            <h2>Welcome back, Explorer</h2>
+            <p>Your centralized dashboard for testing public APIs. Select a category from the sidebar or explore all below.</p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Total APIs</span>
+              <span class="stat-value">4</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Environment</span>
+              <span class="stat-value">Production</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sections-container" id="sections">
+          <!-- Dog Finder Card -->
+          <section class="card" id="card-dogs">
+            <div class="card-header">
+              <div class="card-title">Dog Finder</div>
+              <div class="card-icon"><i data-lucide="dog"></i></div>
+            </div>
+            <div class="content-display" id="dog-display">
+              <div class="placeholder">Click "Get Dog" to fetch an image</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" id="btn-get-dog">
+                <i data-lucide="refresh-cw"></i> Get Dog
+              </button>
+              <button class="btn btn-outline hidden" id="btn-copy-dog">
+                <i data-lucide="copy"></i> Copy URL
+              </button>
+            </div>
+          </section>
+
+          <!-- Joke Generator Card -->
+          <section class="card" id="card-jokes">
+            <div class="card-header">
+              <div class="card-title">Joke Generator</div>
+              <div class="card-icon"><i data-lucide="laugh"></i></div>
+            </div>
+            <div class="content-display" id="joke-display">
+              <div class="placeholder">Need a laugh?</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" id="btn-get-joke">
+                <i data-lucide="sparkles"></i> Get Joke
+              </button>
+            </div>
+          </section>
+
+          <!-- User Profile Card -->
+          <section class="card" id="card-users">
+            <div class="card-header">
+              <div class="card-title">Random User Profile</div>
+              <div class="card-icon"><i data-lucide="user-plus"></i></div>
+            </div>
+            <div class="content-display" id="user-display">
+              <div class="placeholder">Generate a random persona</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" id="btn-get-user">
+                <i data-lucide="user"></i> Get User
+              </button>
+            </div>
+          </section>
+
+          <!-- JSONPlaceholder Card -->
+          <section class="card" id="card-json">
+            <div class="card-header">
+              <div class="card-title">JSON Data Explorer</div>
+              <div class="card-icon"><i data-lucide="database"></i></div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <select id="json-resource" class="btn btn-outline" style="flex-grow: 1; padding: 8px;">
+                <option value="posts">Posts</option>
+                <option value="comments">Comments</option>
+                <option value="albums">Albums</option>
+                <option value="photos">Photos</option>
+              </select>
+            </div>
+            <div class="content-display" id="json-display" style="max-height: 250px; overflow-y: auto; justify-content: flex-start;">
+              <div class="placeholder">Fetch data from JSONPlaceholder</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" id="btn-get-json" style="width: 100%;">
+                <i data-lucide="download"></i> Fetch Data
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+    <script>
+      // Initialize icons
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
